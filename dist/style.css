@@ -109,3 +109,19 @@ body.petal-shower .petal{animation:petal-fall var(--duration) linear var(--delay
 @media(max-width:700px){.card-cover-front,.card-cover-back,.card-inside{padding:22px}.opening-names{font-size:10px;letter-spacing:1px}.card-cover-label{font-size:9px;letter-spacing:1.5px}.opening-hint{font-size:10px}.opening .wedding-card{transform:translateX(27%) scale(.72)}.card-inside-message{font-size:13px}.card-date{font-size:10px}}
 @media(max-height:550px){.card-cover-front{gap:10px}.card-cover-label{font-size:8px}.opening-names{font-size:9px}.opening-hint{font-size:9px}.card-inside{padding:20px}.card-ornament{display:none}.card-inside .eyebrow{margin-bottom:10px}.card-inside-names{font-size:20px}.card-inside-message{font-size:11px;margin-bottom:10px}.card-inside .short-rule{margin:10px auto}.card-date{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.wedding-card,.monogram-reveal{transition:none}.envelope-intro.opening{animation:none}}
+
+/* Guest-controlled soundtrack */
+.music-widget{position:fixed;right:20px;bottom:20px;z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.envelope-locked .music-widget{visibility:hidden}
+#music-toggle{border:1px solid #ad9567;border-radius:30px;padding:13px 22px;background:var(--ink);color:#fffaf0;font:14px var(--sans);box-shadow:0 4px 20px #343d3526;cursor:pointer;min-height:48px}
+.music-panel{width:min(360px,calc(100vw - 32px));background:#fffaf0;border:1px solid var(--line);padding:14px;box-shadow:0 12px 40px #343d3526;border-radius:12px}
+.music-panel[hidden]{display:none}
+.music-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font:16px var(--serif)}
+.music-heading button{border:0;background:transparent;color:var(--ink);font-size:26px;cursor:pointer;min-width:44px;min-height:44px}
+#music-player iframe{display:block;width:100%;height:210px;border:0;background:#000}
+.music-panel p,.music-panel>a{font:12px/1.6 var(--sans);color:var(--muted)}
+.music-panel p{margin:12px 0 4px}
+@media(max-width:700px){.music-widget{right:16px;bottom:16px}footer{padding-bottom:90px}}
+@media print{.music-widget{display:none}}
+
+.music-status:empty{display:none}.music-status{max-width:260px;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font:13px/1.5 var(--sans);color:var(--ink)}
