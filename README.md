@@ -1,9 +1,9 @@
-# Hasanuzamaan & Shabanu Yasmin — Wedding invitation
+# Mishab Sayed & Nooha - Wedding Ceremony
 
-Open `dist/index.html` to view the invitation. All page assets are in `dist/`; no build step or package installation is required. Google Fonts is optional; system fonts are used when offline.
+Open `dist/index.html` to view the invitation. All assets are in `dist/`; no build step or package installation is required. Google Fonts is optional, with system font fallbacks.
 
-For Vercel, import this folder as an Other/static project, leave the build command empty, and use `dist` as the output directory. There is no server or database.
+Wedding Ceremony: Sunday, 27 December 2026 at 11:00 AM IST, Nediyodath Convention Centre, Tirur, Kerala. Save the date: 27.12.2026.
 
-Dates and family information are in `dist/index.html`. Calendar events and the countdown are in `dist/script.js`; times are set to 11:00 AM India time. Calendar downloads specify the supplied start time without inventing an end time. Maps buttons search the supplied venue addresses; they are not verified exact pins.
+The supplied gold floral M & N monogram is `dist/mn-monogram.png`. Page details are in `dist/index.html`; the countdown and calendar download are in `dist/script.js`. The calendar uses the ceremony start time without an invented end time. The location button searches the supplied venue name and location.
 
-The linked reference could not be accessed during implementation, so the design is an original ivory, sage, and gold invitation rather than a verified reproduction.
+For Vercel, import this folder as an Other/static project, leave the build command empty, and use `dist` as the output directory.
