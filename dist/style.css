@@ -131,42 +131,61 @@ body.petal-shower .petal{animation:petal-fall var(--duration) linear var(--delay
 
 .event-grid{grid-template-columns:minmax(0,1fr);max-width:620px}
 
-/* Deep navy palette matched to the supplied color reference. */
-:root{--paper:#0b1f3c;--ink:#f7f2e7;--muted:#c2cbd9;--gold:#e2c583;--line:#3b4c68;--navy:#0b1f3c;--navy-light:#142d4e;--gold-light:#e2c583}
-header{background:#091b35}
-.hero{background:radial-gradient(ellipse at 70% 25%,#102747,#091b35 85%)}
-.arch:after{border-color:#2a3e5c}
-.branch{color:#778baa;opacity:.2}
-a:focus-visible,button:focus-visible{outline-color:#f0d69d}
+/* Powder blue, porcelain and midnight blue wedding theme. */
+:root{--paper:#fbfaf6;--ink:#193654;--muted:#53677b;--gold:#806124;--line:#ccd9e4;--navy:#193654;--navy-light:#2b5278;--gold-light:#e8ce94}
+body{background:var(--paper)}
+header{background:#fbfaf6;border-bottom-color:#dce5ec}
+header .monogram{color:var(--navy)}
+nav a:hover,.header-date:hover{color:#37638a}
+.hero{background:radial-gradient(ellipse at 50% 20%,#fffdf7 10%,#edf4fa 58%,#dce9f5 100%)}
+.arch{border-color:#bacddd}
+.arch:after{border-color:#d2dfeb}
+.branch{color:#7e9bb5;opacity:.23}
+.hero h1{color:#23476c}
+.hero .eyebrow{color:#466888}
+a:focus-visible,button:focus-visible{outline-color:#37638a}
 .skip{background:var(--paper);color:var(--ink)}
-.button,#music-toggle{background:#e2c583;border-color:#e2c583;color:#0b1f3c}
-.button:hover,#music-toggle:hover{background:#f0d69d}
-.invitation,.quran-verse,footer{background:#0e2442;color:var(--ink)}
+.button,#music-toggle{background:#23476c;border-color:#23476c;color:#fffdf7;box-shadow:0 6px 18px #19365414}
+.button{border-radius:5px}
+.button:hover,#music-toggle:hover{background:#315d88;border-color:#315d88}
+.invitation{background:#e7eff7;border-block:1px solid #d1deea}
 .invitation>p:not(.eyebrow):not(.small-note){color:var(--muted)}
-.countdown strong{color:var(--gold)}
-.families{background:#091b35}
-.family-grid>.family-card{background:#122b4b;border-color:#4c5c72;box-shadow:0 16px 35px #020a1826}
-.family-grid>.family-card:before{border-color:#354966}
-.family-monogram,.family-union strong{background:#0b1f3c}
-.events{background:#102747}
-.event{background:#142d4e;border-color:#61708a;box-shadow:0 12px 32px #020a1826}
-.event-day{color:var(--gold)}
-.closing{background:linear-gradient(#0b1f3c,#102747)}
-.signature{color:var(--ink)}
-.envelope-intro,.envelope-intro::backdrop{background:radial-gradient(ellipse at 65% 35%,#142d4e,#081a34 85%)}
-.card-inside,.card-cover-front,.card-cover-back{border-color:#b99a54;background:#102747}
-.card-inside:before,.card-cover-front:before,.card-cover-back:before{border-color:#877750}
-.card-cover-front{background:linear-gradient(115deg,#142d4e,#091b35)}
-.card-inside{background:linear-gradient(90deg,#061329 0,#0b1f3c 4%,#142d4e 16%,#102747 100%)}
-.card-cover-back{background:linear-gradient(90deg,#102747,#091b35)}
-.monogram-reveal,.opening-names{color:var(--ink)}
-.opening-hint{color:var(--muted)}
+.countdown{gap:16px}
+.countdown div{min-width:90px;padding:16px 12px;background:#ffffffb3;border:1px solid #c8d8e7;border-radius:12px;box-shadow:0 6px 18px #23476c06}
+.countdown strong{color:#23476c}
+.countdown b{color:#7b94ab;padding-bottom:0}
+.quran-verse{--gold:#e8ce94;--muted:#e0e8f0;--line:#486480;background:linear-gradient(135deg,#193654,#2b5278);color:#fffdf7}
+.families{background:#fbfaf6}
+.family-grid>.family-card{background:linear-gradient(145deg,#fff,#eef4fa);border-color:#c4d4e3;box-shadow:0 16px 40px #23476c0d}
+.family-grid>.family-card:before{border-color:#d4e0eb}
+.family-card h3{color:#23476c}
+.family-monogram{background:#e5eef7;border-color:#9db5cc;color:#315d88}
+.family-union strong{background:#fbfaf6;border-color:#c4d4e3;color:#806124}
+.events{background:#e3edf6;border-color:#c9d9e7}
+.event{background:#fffdf9;border:1px solid #c4d4e3;border-top:3px solid #9cb7d0;border-radius:16px;box-shadow:0 18px 45px #1936540d}
+.event-day{color:#23476c}
+.event-symbol{color:#9a7839}
+.event-time{color:#466888}
+.calendar{color:#23476c;border-color:#9cb7d0}
+.calendar:hover{color:#315d88}
+.closing{background:radial-gradient(ellipse at 50% 20%,#fffdf7,#e8f0f8)}
+.signature{color:#23476c}
+footer{--gold:#e8ce94;--muted:#e0e8f0;background:#193654;color:#fffdf7;border-color:#486480}
+.envelope-intro,.envelope-intro::backdrop{background:radial-gradient(ellipse at 50% 35%,#f7fbff,#d7e5f1 65%,#b9cee1)}
+.wedding-card{filter:drop-shadow(0 22px 35px #23476c26)}
+.card-inside,.card-cover-front,.card-cover-back{border-color:#b9a575;background:#fffdf7}
+.card-inside:before,.card-cover-front:before,.card-cover-back:before{border-color:#d4c49c}
+.card-cover-front{background:linear-gradient(125deg,#fffdf7 15%,#edf4fa)}
+.card-inside{background:linear-gradient(90deg,#b9ccdc 0,#e2ebf3 4%,#fffdf7 16%,#f5f8fb 100%)}
+.card-cover-back{background:linear-gradient(90deg,#edf4fa,#d7e5f1)}
+.monogram-reveal,.opening-names{color:#23476c}
+.opening-hint{color:#53677b}
 .music-panel{background:var(--paper)}
-.petal:nth-child(3n+1){--petal-color:#d4b565}
-.petal:nth-child(3n+2){--petal-color:#e6eaf0}
-.petal:nth-child(3n){--petal-color:#8b9fba}
-@media print{body,.hero,.invitation,.quran-verse,.families,.events,.closing,footer{--paper:#fff;--ink:#0b1f3c;--muted:#46546b;--gold:#7d5714;background:white;color:var(--ink)}.family-grid>.family-card,.event,.family-monogram,.family-union strong{background:white}}
+.petal:nth-child(3n+1){--petal-color:#b4cce2}
+.petal:nth-child(3n+2){--petal-color:#f4e9ce}
+.petal:nth-child(3n){--petal-color:#8faecc}
+@media(max-width:700px){.countdown{gap:6px}.countdown div{min-width:0;flex:1;max-width:76px;padding:12px 5px}.countdown strong{font-size:34px}.countdown span{font-size:9px}.countdown b{font-size:20px}.event{border-radius:12px}}
+@media print{body,.hero,.invitation,.quran-verse,.families,.events,.closing,footer{--paper:#fff;--ink:#193654;--muted:#53677b;--gold:#806124;background:white;color:var(--ink)}.family-grid>.family-card,.event,.family-monogram,.family-union strong{background:white;box-shadow:none}}
 
 /* Family details supplied with the invitation. */
-.family-card .family-lineage{position:relative;z-index:1;font:13px/1.7 var(--sans);color:var(--muted);margin:2px 0 12px}
 .family-card h3{overflow-wrap:break-word;line-height:1.2}
