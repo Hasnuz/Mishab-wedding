@@ -227,3 +227,17 @@ footer{--gold:#e8ce94;--muted:#e0e8f0;background:#193654;color:#fffdf7;border-co
 @media(max-height:740px){.envelope-intro{padding:14px}.opening-invitation{padding-top:22px;padding-bottom:16px}.opening-crest{width:92px;margin-bottom:8px}.opening-couple{font-size:36px}.opening-corner-top{margin-bottom:4px}.opening-divider{margin:10px 0 8px}.opening-where{margin-bottom:12px}.opening-corner-bottom{margin-top:8px}.opening-dedication{margin-bottom:10px}.opening-blessing{margin-top:10px}}
 @media(max-height:560px){.opening-dedication,.opening-blessing,.opening-corner{display:none}.opening-stage{max-width:380px}.opening-invitation{padding:20px 24px;border-radius:80px 80px 8px 8px}.opening-invitation:before{border-radius:72px 72px 3px 3px}.opening-crest{width:60px}.opening-couple{font-size:30px}.opening-couple span{display:inline;font-size:20px}.opening-note{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.opening-panel,.opening-stage,.opening-invitation{transition:none}.envelope-intro.opening{animation:none}}
+
+/* A direct entry into the invitation, without moving panels. */
+.envelope-intro{background:radial-gradient(ellipse at 50% 20%,#f9fcff,#dce9f4 65%,#c2d6e7)}
+.opening-stage{transition:none}
+.opening-dedication{color:#53677b}
+.opening-blessing{color:#53677b}
+.opening-invitation{box-shadow:0 20px 55px #23476c20;transition:none}
+
+/* A brief, gentle transition from the cover to the invitation. */
+.envelope-intro.soft-opening{animation:soft-cover-fade 1s ease-in-out both;pointer-events:none}
+.soft-opening .opening-stage{animation:soft-cover-zoom 1s ease-in-out both}
+@keyframes soft-cover-fade{from{opacity:1}to{opacity:0}}
+@keyframes soft-cover-zoom{from{transform:scale(1)}to{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.envelope-intro.soft-opening,.soft-opening .opening-stage{animation:none}}

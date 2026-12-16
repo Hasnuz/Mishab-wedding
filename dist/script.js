@@ -1,3 +1,35 @@
+// Play directly from the card-opening gesture for mobile browser support.
+const weddingMusic = document.getElementById('wedding-music');
+const musicToggle = document.getElementById('music-toggle');
+const musicStatus = document.getElementById('music-status');
+weddingMusic.volume = 0.7;
+function syncMusicButton() {
+  const playing = !weddingMusic.paused;
+  musicToggle.textContent = playing ? '\u266b Pause music' : '\u266b Play music';
+  musicToggle.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+}
+async function playWeddingMusic() {
+  musicStatus.textContent = '';
+  try {
+    if (weddingMusic.error) weddingMusic.load();
+    weddingMusic.muted = false;
+    await weddingMusic.play();
+  } catch (error) {
+    musicStatus.textContent = weddingMusic.error ? 'Music could not load. Please refresh and try again.' : 'Tap Play music to start the soundtrack.';
+  }
+  syncMusicButton();
+}
+musicToggle.addEventListener('click', () => {
+  if (weddingMusic.paused) playWeddingMusic();
+  else weddingMusic.pause();
+});
+weddingMusic.addEventListener('play', syncMusicButton);
+weddingMusic.addEventListener('pause', syncMusicButton);
+weddingMusic.addEventListener('error', () => {
+  musicStatus.textContent = 'Music could not load. Please refresh and try again.';
+  syncMusicButton();
+});
+
 const envelopeIntro = document.querySelector('.envelope-intro');
 if (envelopeIntro && typeof envelopeIntro.showModal === 'function') {
   let opening = false;
@@ -6,9 +38,7 @@ if (envelopeIntro && typeof envelopeIntro.showModal === 'function') {
     clearTimeout(revealTimer);
     envelopeIntro.close();
     document.body.classList.remove('envelope-locked');
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.body.classList.add('petal-shower');
-    }
+    window.scrollTo({top: 0, behavior: 'instant'});
     const heading = document.querySelector('h1');
     heading.setAttribute('tabindex', '-1');
     heading.focus({preventScroll: true});
@@ -19,9 +49,12 @@ if (envelopeIntro && typeof envelopeIntro.showModal === 'function') {
     if (opening) return;
     opening = true;
     playWeddingMusic();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return revealInvitation();
-    envelopeIntro.classList.add('opening');
-    revealTimer = setTimeout(revealInvitation, 2600);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      revealInvitation();
+      return;
+    }
+    envelopeIntro.classList.add('soft-opening');
+    revealTimer = setTimeout(revealInvitation, 1000);
   });
   envelopeIntro.addEventListener('cancel', event => {event.preventDefault(); revealInvitation();});
 }
@@ -51,33 +84,3 @@ document.querySelectorAll('[data-event]').forEach(button => button.addEventListe
   const url = URL.createObjectURL(new Blob([lines.map(foldICS).join('\r\n') + '\r\n'], {type: 'text/calendar;charset=utf-8'}));
   const link = document.createElement('a'); link.href = url; link.download = event.filename; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
 }));
-
-// Play directly from the card-opening gesture for mobile browser support.
-const weddingMusic = document.getElementById('wedding-music');
-const musicToggle = document.getElementById('music-toggle');
-const musicStatus = document.getElementById('music-status');
-weddingMusic.volume = 0.5;
-function syncMusicButton() {
-  const playing = !weddingMusic.paused;
-  musicToggle.textContent = playing ? '\u266b Pause music' : '\u266b Play music';
-  musicToggle.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
-}
-async function playWeddingMusic() {
-  musicStatus.textContent = '';
-  try {
-    await weddingMusic.play();
-  } catch (error) {
-    musicStatus.textContent = weddingMusic.error ? 'Music could not load. Please refresh and try again.' : 'Tap Play music to start the soundtrack.';
-  }
-  syncMusicButton();
-}
-musicToggle.addEventListener('click', () => {
-  if (weddingMusic.paused) playWeddingMusic();
-  else weddingMusic.pause();
-});
-weddingMusic.addEventListener('play', syncMusicButton);
-weddingMusic.addEventListener('pause', syncMusicButton);
-weddingMusic.addEventListener('error', () => {
-  musicStatus.textContent = 'Music could not load. Please refresh and try again.';
-  syncMusicButton();
-});
