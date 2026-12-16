@@ -15,13 +15,13 @@ if (envelopeIntro && typeof envelopeIntro.showModal === 'function') {
   };
   envelopeIntro.showModal();
   document.body.classList.add('envelope-locked');
-  document.querySelector('.monogram-reveal').addEventListener('click', () => {
+  document.querySelector('.invitation-open').addEventListener('click', () => {
     if (opening) return;
     opening = true;
     playWeddingMusic();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return revealInvitation();
     envelopeIntro.classList.add('opening');
-    revealTimer = setTimeout(revealInvitation, 2800);
+    revealTimer = setTimeout(revealInvitation, 2600);
   });
   envelopeIntro.addEventListener('cancel', event => {event.preventDefault(); revealInvitation();});
 }
